@@ -1,0 +1,17 @@
+{
+  "name": "insidefi",
+  "owner": {
+    "name": "InsideFi"
+  },
+  "metadata": {
+    "description": "InsideFi's own plugin: a skill for analysing an InsideFi workspace through the InsideFi connector."
+  },
+  "plugins": [
+    {
+      "name": "insidefi",
+      "source": "./",
+      "description": "Analyse and build an InsideFi workspace by chat: reports, funnels, insights, leads, pages and quizzes made and published after a check; run its campaigns and split tests, each live step after a check; through the InsideFi connector.",
+      "version": "1.3.1"
+    }
+  ]
+}

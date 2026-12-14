@@ -1,0 +1,12 @@
+{
+  "name": "insidefi",
+  "version": "1.3.1",
+  "description": "Analyse and build an InsideFi workspace by chat: reports, funnels, insights, leads, pages and quizzes made and published after a check; run its campaigns and split tests, each live step after a check; through the InsideFi connector.",
+  "author": {
+    "name": "InsideFi"
+  },
+  "homepage": "https://github.com/cd-simarpreet/skills",
+  "repository": "https://github.com/cd-simarpreet/skills",
+  "license": "MIT",
+  "keywords": ["insidefi", "analytics", "reports", "funnels", "leads", "mcp"]
+}
