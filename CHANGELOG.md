@@ -2,6 +2,16 @@
 
 One entry for each release. The newest is first.
 
+## 1.4.0
+
+One-click sign-in, a level that can be raised, and reading domains and the audit log.
+
+- One-click sign-in from Claude and ChatGPT: add the connector in their connector settings and sign in to InsideFi, with no token to copy. The API token sent as a header still works.
+- Raising a level: a connection made with one click can be raised in place. Claude asks the person itself; other AI tools get `level_too_low` with `needs.raiseLevel`, the app link where the person raises it. A token's level still cannot change.
+- The workspace's AI limit: a workspace's admins can hold AI tools below a level. What it holds back is refused, and no raise helps.
+- Domains: `list_domains`, `check_domain` and `list_dns_records` read a workspace's domains, a root domain before it is added, and a handed-over domain's records. Adding a domain and changing DNS records stay in the app.
+- The audit log: `get_audit_log` says what changed, when, and by which person or token, for a connection an admin made with the audit log ticked.
+
 ## 1.3.1
 
 - The error table names one more kind of refusal: a call that clashes with what is there (a path taken, a limit reached, a running test that needs a new run). It is refused with its code, and sending it again will not help.
