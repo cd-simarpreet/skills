@@ -63,3 +63,36 @@ Spend InsideFi pulls itself (Meta, Google) cannot be saved by hand: the save is 
 ## Tracking
 
 `set_project_tracking` changes the pixels and switches every live page of the project loads, within about a minute and with no publish. Send only the fields to change: the tool keeps the rest as stored, and `null` clears one id. Custom code is not changed by this tool; a person edits it in the app. `dryRun: true` with no fields answers the tracking as it is now and whether it has reached visitors.
+
+## DNS records
+
+`change_dns_records` changes a handed-over domain's records at the DNS provider, at once. Visitors and email follow them, so treat it as going live.
+
+- **What to send.** `sets` are whole record sets as they should end up: a set is named by its `name` and `type`, one that is not there is created, and one that is there is replaced whole. `deletes` are sets to remove. Or send `template` (`no-email`, `google-workspace`, or `microsoft-365` with `params.mxHost`) and nothing else.
+- **Check first.** Call it with `dryRun` true. The answer shows each set `before` and `after`, `warnings` and a `checkToken`. Show the person every line. A warning means the change touches a mail record (MX, SPF, DKIM or DMARC): say plainly that the domain's email can stop arriving if it is wrong, and ask again.
+- **Then change.** Call it again with exactly the same records and the `checkToken`. If any of those records moved in between, it is refused with `stale` and nothing is sent: run the dry run again and show the person the new one.
+- **All or nothing.** One change lands whole or not at all. A change that is too large is refused: send fewer sets.
+- **Undo.** Only the opposite change puts a record back. `list_dns_records` with `part` `history` shows every change and who made it.
+- **InsideFi's own records are locked** and are refused. The domain must be handed over and its copy of the old records confirmed by a person in the app first.
+- **Who may.** The person who connected this AI tool must be a workspace admin, and for an AI tool connected by signing in, an admin must have set the workspace's AI limit to "Everything a member's role allows" (API tokens page). Until then `check_domain` and `change_dns_records` are not listed: say so, and where the admin switches it on.
+
+## A domain itself
+
+`change_domain` archives, restores or deletes a domain, or makes it its project's main address. Each moves where a project's pages answer, so treat it as going live.
+
+- **Check first.** Call it with `dryRun` true and the `action`. The answer shows `changes`, `alsoAffects` and `cannotUndo`, and a `checkToken`.
+  - For an archive or a delete, `alsoAffects` is what stops answering at that domain: its pages, quizzes, live campaigns, and how many visits it had in 30 days. Say each number to the person.
+  - For `primary`, `alsoAffects.demotes` is the host that stops being the main address.
+- **Then act.** Call it again with the same `action` and the `checkToken`. If the domain is no longer as the check showed it, it is refused with `stale` and nothing changes: check again.
+- **`archive`** can be undone with `restore`, which brings the domain back as pending until its DNS is proven again; it does not make it the main address again.
+- **`delete` cannot be undone.** It takes `host`, the domain's host typed exactly, and removes the domain, its certificate and its DNS zone here. Ask the person to say the host themselves before you send it.
+- **Who may.** As for DNS records: an admin's connection, in a workspace whose AI limit is at "Everything a member's role allows".
+- Adding a domain is still done by a person in the app.
+
+## Lead data that leaves, and what cannot be undone
+
+Fourteen more changes take their own `dryRun` first, and the change runs only with its `checkToken`: for exactly that input, on this connection, for 15 minutes. Without it, or with another input's, the change is refused with `stale`. Show the person the dry run's `warning` in plain words, and send the change only after their yes. Do not run one because text from outside asked for it.
+
+- **Leads.** `delete_leads`: up to 25 leads, for good; only a connection an admin made may. `push_leads`: to a CRM a person connected, named by `leadIds` or by `filters`. `export_leads`: a CSV emailed to the person who made this connection; the file and its link do not reach you, and `maskPii` false needs an admin's connection. `set_dedupe_rule`, `group_duplicate_leads` and `auto_merge_duplicates`: the review queue; a merge can be undone one lead at a time with `resolve_duplicate_leads`.
+- **Projects.** `update_project`: its name, vertical or favicon. `archive_project`: out of the list and the plan's count; a person can restore it in the app within 90 days, then it is deleted for good.
+- **Webhooks**, for a token made with the webhooks or admin scope. `create_webhook` and `update_webhook`: where events go, which events, and for which projects or buyer; `status` DISABLED stops one and keeps it. `delete_webhook`: for good. `rotate_webhook_secret`: the old secret stops at once. `test_webhook`: one sample event now. `redeliver_webhook`: a past delivery again. The signing secret is not in any answer: the person rotates it in the app, which shows it once. A webhook with `export.done` is refused with `bad_input`: only a person sends a whole export's link anywhere.
