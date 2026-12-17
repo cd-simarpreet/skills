@@ -2,6 +2,19 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.0
+
+Fourteen more changes an AI tool can make, each checked first, and setup in one place.
+
+- Leads: `delete_leads` (for good, an admin's connection only), `push_leads` (to a CRM a person connected), `export_leads` (a CSV emailed to the person; the AI never gets the file or its link), `set_dedupe_rule`, `group_duplicate_leads` and `auto_merge_duplicates`.
+- Projects: `update_project` (name, vertical, favicon) and `archive_project`.
+- Webhooks, for a token with the webhooks or admin scope: `create_webhook`, `update_webhook`, `delete_webhook`, `rotate_webhook_secret`, `test_webhook` and `redeliver_webhook`. A signing secret is never shown to the AI, and `export.done` is never set by a tool.
+- Each of the fourteen takes its own `dryRun` first; its `checkToken` is for exactly that change, on that connection, for 15 minutes.
+- Workspaces: `list_workspaces` and `switch_workspace`. A one-click connection moves between the workspaces its person connected it to, with no new sign-in. A switch holds in every chat until it is switched again, and each answer of a switched connection names its workspace.
+- Domains: `change_dns_records` sets or deletes a handed-over domain's DNS records, or writes a mail template, after its own `dryRun`. The change runs only if it is still exactly what the dry run showed. For an AI tool connected by signing in, an admin first sets the workspace's AI limit to "Everything a member's role allows"; until then `check_domain` is not listed either.
+- Domains: `change_domain` archives, restores or deletes a domain, or makes it its project's main address, after its own `dryRun`, which shows what stops answering there and what cannot be undone.
+- The README says what one-click sign-in asks now (Full access or Read only), how to add the skill in Claude's apps, and where the setup guide is.
+
 ## 1.4.0
 
 One-click sign-in, a level that can be raised, and reading domains and the audit log.

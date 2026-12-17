@@ -14,7 +14,7 @@ You need two things: the connector, and the skill.
 
 **1. The connector.** Its address is `https://mcp.insidefi.net/mcp`. There are two ways to connect it.
 
-_Sign in with InsideFi, in one click._ In Claude's or ChatGPT's connector settings, add a custom connector with the address above. Sign in to InsideFi when asked, then pick the workspace and the level the AI tool gets: reading, building drafts, or also publishing, and whether it sees leads. There is no token to copy. In Claude Code, run `claude mcp add --transport http --scope user insidefi https://mcp.insidefi.net/mcp`, then sign in from `/mcp`. You can see each connected AI tool, raise its level or disconnect it in InsideFi under Account, Connected AI tools.
+_Sign in with InsideFi, in one click._ In Claude's or ChatGPT's connector settings, add a custom connector with the address above. Sign in to InsideFi when asked, pick the workspace, and choose Full access (everything you can do there) or Read only. There is no token to copy. In Claude Code, run `claude mcp add --transport http --scope user insidefi https://mcp.insidefi.net/mcp`, then sign in from `/mcp`. You can see each connected AI tool, raise its level or disconnect it in InsideFi under Account, Connected AI tools.
 
 _An API token, sent as a header._ In InsideFi, make an API token under Settings, API tokens. The level you pick there is what the AI tool can do: reading, building drafts, or also publishing (publishing is always picked together with building). Then add the connector to an AI tool that can send the token as a header:
 
@@ -23,10 +23,11 @@ _An API token, sent as a header._ In InsideFi, make an API token under Settings,
 
 **2. The skill**, depending on your AI tool:
 
+- **Claude (web, desktop, phone):** download `insidefi-skill.zip` from this repository's latest release, then in Claude open Plugins, click Add, then Upload plugin, and pick the file.
 - **Claude Code:** `/plugin marketplace add cd-simarpreet/skills`, then `/plugin install insidefi@insidefi`.
 - **Cursor, Codex and other tools that read skills:** `npx skills add cd-simarpreet/skills`.
 
-A copy does not update itself. The connector tells the AI when a newer version of the skill exists, and the AI tells you once.
+The step-by-step guide for each AI tool is at https://insidefi.net/connect/guide. A copy does not update itself. The connector tells the AI when a newer version of the skill exists, and the AI tells you once.
 
 ## Where this is written
 
