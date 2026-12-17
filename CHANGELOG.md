@@ -2,6 +2,16 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.1
+
+An AI tool can now add a domain and move it to another project, each checked first.
+
+- `add_domain` adds a root domain to a project, with the `checkToken` that `check_domain` answered for exactly that add.
+- `check_domain` takes the add's own input (`projectId`, and `servingLabel` and `apexMode` if any). It then answers `add`: the serving host, how many of the plan's domains are used and allowed, and whether the domain will be the project's main address once live. It no longer answers `addInApp`.
+- `change_domain` has a new action, `move`, which gives a domain to another project after its own `dryRun`.
+- The workspace's admins are told in their bell of each add and each move.
+- As for the other domain changes, an AI tool connected by signing in needs the workspace's AI limit at "Everything a member's role allows".
+
 ## 1.5.0
 
 Fourteen more changes an AI tool can make, each checked first, and setup in one place.

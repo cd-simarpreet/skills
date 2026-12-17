@@ -64,6 +64,25 @@ Spend InsideFi pulls itself (Meta, Google) cannot be saved by hand: the save is 
 
 `set_project_tracking` changes the pixels and switches every live page of the project loads, within about a minute and with no publish. Send only the fields to change: the tool keeps the rest as stored, and `null` clears one id. Custom code is not changed by this tool; a person edits it in the app. `dryRun: true` with no fields answers the tracking as it is now and whether it has reached visitors.
 
+## Adding a domain
+
+`add_domain` adds a root domain, such as `example.com`, to a project. That starts handing the domain's DNS to InsideFi, so treat it as going live.
+
+- **Check first.** Call `check_domain` with the `host` and the `projectId`, and `servingLabel` and `apexMode` if the person chose them. It answers the look-up (registrar, locks, blockers, warnings), `add` and a `checkToken`. Show the person all of it, and say each of these in plain words:
+  - The add takes one of the plan's domains for the workspace: `add.plan` shows how many are used and allowed.
+  - InsideFi then makes the domain's DNS zone, its certificate and its edge, with no further call.
+  - Nothing public changes until a person has reviewed the copy of the domain's old records in the app, mail records among them, and changed the name servers at the registrar.
+  - Once live it becomes the project's main address if `add.becomesPrimary` is true. The address the pages have now keeps answering and redirects to it.
+  - A blocker, such as a registrar lock or DNSSEC, is the person's to clear at the registrar.
+  - `change_domain` with `delete` undoes the add.
+- **Then add.** Only with their yes, call `add_domain` with exactly the same input and the `checkToken`. If the plan's count or the project's main address moved in between, it is refused with `stale` and nothing is added: check again.
+- **What to send.** `servingLabel` is the label the pages answer on: `go` when left out, so `go.example.com`. `apexMode` is what the root itself does: `keep` its own site, `redirect` to the serving host, or `serve` the pages itself. `serve` takes no `servingLabel` and cannot be changed later, so ask before you send it. A subdomain is refused, and the message names the root to add.
+- **After a timeout,** read `list_domains` before you try again: a host is added once, and a second add of it is refused.
+- **Then follow `delivery`.** Read the domain with `list_domains` and its `domainId`.
+  - `waitingFor` `us`: InsideFi's jobs are working, and they look again every few minutes. Wait; do not add it again.
+  - `waitingFor` `you`: a step only the customer can take. A person reviews the copy of the old records in the app, clears a lock at the registrar, or sets the name servers there. Give them the name servers exactly as shown.
+- **Who may.** As for DNS records, below. The workspace's admins are told of each add.
+
 ## DNS records
 
 `change_dns_records` changes a handed-over domain's records at the DNS provider, at once. Visitors and email follow them, so treat it as going live.
@@ -74,20 +93,20 @@ Spend InsideFi pulls itself (Meta, Google) cannot be saved by hand: the save is 
 - **All or nothing.** One change lands whole or not at all. A change that is too large is refused: send fewer sets.
 - **Undo.** Only the opposite change puts a record back. `list_dns_records` with `part` `history` shows every change and who made it.
 - **InsideFi's own records are locked** and are refused. The domain must be handed over and its copy of the old records confirmed by a person in the app first.
-- **Who may.** The person who connected this AI tool must be a workspace admin, and for an AI tool connected by signing in, an admin must have set the workspace's AI limit to "Everything a member's role allows" (API tokens page). Until then `check_domain` and `change_dns_records` are not listed: say so, and where the admin switches it on.
+- **Who may.** The person who connected this AI tool must be a workspace admin, and for an AI tool connected by signing in, an admin must have set the workspace's AI limit to "Everything a member's role allows" (API tokens page). Until then `check_domain` and the tools that change a domain are not listed: say so, and where the admin switches it on.
 
 ## A domain itself
 
-`change_domain` archives, restores or deletes a domain, or makes it its project's main address. Each moves where a project's pages answer, so treat it as going live.
+`change_domain` archives, restores, deletes or moves a domain, or makes it its project's main address. Each changes where a project's pages answer, so treat it as going live.
 
 - **Check first.** Call it with `dryRun` true and the `action`. The answer shows `changes`, `alsoAffects` and `cannotUndo`, and a `checkToken`.
-  - For an archive or a delete, `alsoAffects` is what stops answering at that domain: its pages, quizzes, live campaigns, and how many visits it had in 30 days. Say each number to the person.
+  - For an archive, a delete or a move, `alsoAffects` is what stops answering at that domain: its pages, quizzes, live campaigns, and how many visits it had in 30 days. Say each number to the person.
   - For `primary`, `alsoAffects.demotes` is the host that stops being the main address.
-- **Then act.** Call it again with the same `action` and the `checkToken`. If the domain is no longer as the check showed it, it is refused with `stale` and nothing changes: check again.
+- **Then act.** Call it again with the same `action` (and `host` or `projectId`) and the `checkToken`. If the domain is no longer as the check showed it, it is refused with `stale` and nothing changes: check again.
 - **`archive`** can be undone with `restore`, which brings the domain back as pending until its DNS is proven again; it does not make it the main address again.
 - **`delete` cannot be undone.** It takes `host`, the domain's host typed exactly, and removes the domain, its certificate and its DNS zone here. Ask the person to say the host themselves before you send it.
 - **Who may.** As for DNS records: an admin's connection, in a workspace whose AI limit is at "Everything a member's role allows".
-- Adding a domain is still done by a person in the app.
+- **`move`** takes `projectId` and gives the domain to that project. The pages of the project it leaves stop answering on it, and it is no longer a main address. Moving it back undoes that, but does not make it the main address again.
 
 ## Lead data that leaves, and what cannot be undone
 
