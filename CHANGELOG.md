@@ -2,6 +2,16 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.7
+
+An AI tool can now rename the workspace or change its timezone, each after its check.
+
+- `change_workspace_settings` renames the workspace or changes its timezone; `check_workspace_settings` checks it first, and says that a new timezone moves every report, spend day and insight.
+- It takes the new Workspace settings tick: an admin's connection, in a workspace at the AI limit's top level. The workspace's admins are told.
+- `get_workspace` now answers the workspace's `version`, which the change sends back.
+- The workspace's address, icon, branding and AI limit stay in the app.
+- `going-live` has a section on the workspace's name and timezone.
+
 ## 1.5.6
 
 An AI tool can now change a connected integration, each change after its check.

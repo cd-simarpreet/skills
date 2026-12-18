@@ -27,6 +27,7 @@ A check token is not a permission: the level of this connection still decides. A
 | `delete_report`                          | `check_report` with `for` `report_delete`, `view_delete` or `segment_delete`, and the same id    |
 | `schedule_report`                        | `check_report` with `for` the same action and the same fields                                    |
 | `change_integration`                     | `check_integration` with the same action and the same fields                                     |
+| `change_workspace_settings`              | `check_workspace_settings` with the same name and timezone                                       |
 
 ## After the change
 
@@ -139,6 +140,14 @@ These deletes cannot be undone, whatever visitors see: `set_campaign_status` wit
 - **Who may.** As for domains: an admin's connection, in a workspace whose AI limit is at "Everything a member's role allows".
 - **Show what stops.** The check names each live campaign whose conversions would stop going to that provider. Read them out before the person says yes.
 - **With the person, in the app:** connecting one (its keys or sign-in), choosing a network's ad accounts, test sends, and chat destinations.
+
+## The workspace's name and timezone
+
+`change_workspace_settings` renames the workspace or changes its timezone. Each always needs `check_workspace_settings`, and the workspace's admins are told. Send the workspace's `version` from `get_workspace`.
+
+- **Who may.** As for domains: an admin's connection, in a workspace whose AI limit is at "Everything a member's role allows".
+- **A timezone moves every day.** From then on every report, spend day and insight counts days at midnight in the new timezone. Say so before the person says yes.
+- **With the person, in the app:** the workspace's address (slug), its icon, its branding and its AI limit.
 
 ## Lead data that leaves, and what cannot be undone
 
