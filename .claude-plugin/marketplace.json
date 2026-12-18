@@ -11,7 +11,7 @@
       "name": "insidefi",
       "source": "./",
       "description": "Analyse and build an InsideFi workspace by chat: reports, funnels, insights, leads, pages and quizzes made and published after a check; run its campaigns and split tests, each live step after a check; through the InsideFi connector.",
-      "version": "1.5.4"
+      "version": "1.5.5"
     }
   ]
 }

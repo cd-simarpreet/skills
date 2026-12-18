@@ -2,6 +2,17 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.5
+
+An AI tool can now delete saved reports for good and email reports to members on a schedule, each after its check.
+
+- `check_report` checks a delete or a schedule change, and gives the `checkToken`.
+- `delete_report` deletes a saved report, view or segment for good. A segment's check names the reports and views that stop showing numbers.
+- `schedule_report` sets up, changes, pauses, deletes or test-sends a report emailed on a calendar. Every recipient must be a member of the workspace; Slack, Teams and anyone else stay in the app.
+- Each always needs its check and the publish level. The workspace's admins are told of a delete.
+- `mark_insight` marks an insight acknowledged or dismissed.
+- `get_report` lists the schedules too.
+
 ## 1.5.4
 
 An AI tool can now change a campaign's buyers, each after its check.

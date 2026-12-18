@@ -24,6 +24,8 @@ A check token is not a permission: the level of this connection still decides. A
 | `set_split_test_status`                  | `get_split_test`, part `start_checks`, `for` the same action                                     |
 | `declare_split_test_winner`              | `get_split_test`, part `start_checks`, `for: declare_winner`, the same `action` and `variantKey` |
 | `set_project_tracking`                   | the same call with `dryRun: true`                                                                |
+| `delete_report`                          | `check_report` with `for` `report_delete`, `view_delete` or `segment_delete`, and the same id    |
+| `schedule_report`                        | `check_report` with `for` the same action and the same fields                                    |
 
 ## After the change
 
@@ -117,10 +119,17 @@ Spend InsideFi pulls itself (Meta, Google) cannot be saved by hand: the save is 
 
 ## Deleting for good
 
-Three deletes cannot be undone, whatever visitors see: `set_campaign_status` with `delete`, `set_split_test_status` with `delete`, and `set_page_status` with `purge`. Each always needs its check and the publish level, and the workspace's admins are told.
+These deletes cannot be undone, whatever visitors see: `set_campaign_status` with `delete`, `set_split_test_status` with `delete`, `set_page_status` with `purge`, and `delete_report` (a saved report, view or segment). Each always needs its check and the publish level, and the workspace's admins are told of each but a view.
 
-- **Check first.** `check_campaign` with `for` `delete`; `get_split_test` with part `start_checks` and `for` `delete`; `check_page` with `for` `purge`. Show the person what goes, and the `cannotUndo` line, in full.
+- **Check first.** `check_campaign` with `for` `delete`; `get_split_test` with part `start_checks` and `for` `delete`; `check_page` with `for` `purge`; `check_report` with `for` `report_delete`, `view_delete` or `segment_delete`. Show the person what goes, and the `cannotUndo` line, in full. A segment's check names the saved reports and views that show no numbers once it goes.
 - **Ask for a clear yes.** Prefer an archive where there is one: it can be undone. A deleted campaign's link answers gone; a deleted split test stops splitting at once and its page copies go.
+
+## Report schedules
+
+`schedule_report` emails a saved report's numbers and summary on a calendar: `schedule_create`, `schedule_update` (a change, or `status` `paused` or `active`), `schedule_delete`, and `schedule_test` (once, now; five an hour per workspace). The numbers leave the app, so each always needs `check_report` and the publish level.
+
+- **Members only.** Every recipient is a member of this workspace, by email. Ask the person for the addresses. Anyone else, a Slack or Teams delivery, and a schedule that has one stay with the person in the app: InsideFi refuses them with `needs.input`.
+- **Show who gets it, and when,** from the check's `changes`, before the person says yes.
 
 ## Lead data that leaves, and what cannot be undone
 

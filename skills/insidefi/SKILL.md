@@ -4,7 +4,7 @@ description: Analyses an InsideFi workspace through the InsideFi connector (visi
 license: MIT
 compatibility: Needs the InsideFi connector (an MCP server, connected with one click or with an InsideFi API token) and an InsideFi account.
 metadata:
-  version: "1.5.4"
+  version: "1.5.5"
 ---
 
 # InsideFi
@@ -69,7 +69,7 @@ This version reads and analyses (domains and the audit log too), works with lead
 
 **Start.** `get_workspace` (above). `list_workspaces`, `switch_workspace`: the person's other connected workspaces; a switch holds in every chat, so say where you are before a change. `list_projects`: projects and their ids; one in full by its id. `search_workspace`: projects, members, domains and app screens by the start of a name. `list_members`: who is in the workspace, with roles. `get_guide`: this guidance and its reference files, by name.
 
-**Analysis.** `get_overview`: the home numbers and their trends. `list_report_fields`: every dimension, metric and filter a query may use; call it before your first query. `run_report_query`: rows, totals and comparisons. `run_funnel`: how many visitors reached each step, in order. `inspect_metric`: the drill-down behind one number. `list_insights`: what InsideFi's detectors flagged, and the summary bullets. `get_report`: saved reports, views and segments; one report rendered. `save_report`: saves a report, a view or a segment, changes a report or a view (naming the `updatedAt` it read), or copies a report.
+**Analysis.** `get_overview`: the home numbers and their trends. `list_report_fields`: every dimension, metric and filter a query may use; call it before your first query. `run_report_query`: rows, totals and comparisons. `run_funnel`: how many visitors reached each step, in order. `inspect_metric`: the drill-down behind one number. `list_insights`: what InsideFi's detectors flagged, and the summary bullets. `get_report`: saved reports, views, segments, schedules; one rendered. `save_report`: saves, changes (naming the `updatedAt` it read) or copies one. `delete_report` and `schedule_report` (to members): after `check_report`. `mark_insight`.
 
 **Visitor analytics.** Each takes a `view`; the `visitors` reference lists them. `get_project_analytics`: a project's visitors across its pages and campaigns. `get_page_analytics`: one page, down to its quiz answers, click heatmap and lead submits. `get_campaign_analytics`: one campaign's visitors and money, or every campaign of a project. `get_quiz_analytics`: one quiz on every page it runs on.
 
