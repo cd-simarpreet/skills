@@ -19,6 +19,7 @@ A check token is not a permission: the level of this connection still decides. A
 | `set_campaign_status`                    | `check_campaign` with the same action, and a pause's `reason`                                    |
 | `change_live_campaign`                   | `check_campaign` with `for: change` and the same fields                                          |
 | `set_campaign_destinations`              | the same call with `dryRun: true`                                                                |
+| `change_campaign_buyers`                 | `check_campaign` with `for` the same action and the same fields                                  |
 | `create_split_test`, `update_split_test` | the same call with `dryRun: true`                                                                |
 | `set_split_test_status`                  | `get_split_test`, part `start_checks`, `for` the same action                                     |
 | `declare_split_test_winner`              | `get_split_test`, part `start_checks`, `for: declare_winner`, the same `action` and `variantKey` |
@@ -39,6 +40,12 @@ The answer's `delivery` says whether visitors see it yet:
 - A pause keeps the link serving the first page: `linkServes` stays true. Only an archive stops the link, and a restore starts it again. Pausing InsideFi's campaign does not pause the ad: ad money is spent in the ad network.
 - `change_live_campaign` reroutes a launched campaign's link at once (a page swap), or sets a start or end time, or what the link shows after its end. It needs the campaign's `version` as read.
 - `set_campaign_destinations` decides which ad networks get the campaign's next leads, and which lead fields leave InsideFi. It is always live.
+- `change_campaign_buyers` changes who is paid for the campaign's leads or calls, so it changes revenue. It is always live: each action needs its check and the publish level.
+  - `buyer_add` adds a buyer by name, five at most. A buyer cannot be removed.
+  - `buyer_delivery` says how the buyer's answer to a lead's delivery reads as a result: which field means accepted, and which hold the payout and its id. `endpointId` is the webhook that sends the buyer its leads; ask the person which one. `delivery: null` stops it.
+  - `buyer_call_ids` sets the whole list of the buyer's ids in the call platform, which says whose calls are whose.
+  - `result_link` links a result that names no lead to the lead it was for. It cannot be undone. Send the result's `version` from `get_campaign` part `results`.
+  - The person makes a buyer's results token, imports results and turns calls on in the app.
 - `create_campaign` and `update_campaign` change what visitors do not see; they take no check.
 
 ## Split tests

@@ -2,6 +2,16 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.4
+
+An AI tool can now change a campaign's buyers, each after its check.
+
+- `change_campaign_buyers` adds a buyer, sets how its answer to a lead's delivery reads as a result, sets its ids in the call platform, or links a result to its lead. `check_campaign` checks each, with `for` the same action and the same fields.
+- Each one changes revenue, so each always needs its check and the publish level. The workspace's admins are told of a new buyer and of a linked result.
+- `get_campaign` has a new part, `buyers`: each buyer with its delivery mapping, call ids and results tokens (never a token's value).
+- A buyer's results token, importing results and turning calls on stay in the app.
+- `going-live` says what each buyer change does.
+
 ## 1.5.3
 
 An AI tool can now add a picture from a link.

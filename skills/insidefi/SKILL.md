@@ -4,7 +4,7 @@ description: Analyses an InsideFi workspace through the InsideFi connector (visi
 license: MIT
 compatibility: Needs the InsideFi connector (an MCP server, connected with one click or with an InsideFi API token) and an InsideFi account.
 metadata:
-  version: "1.5.3"
+  version: "1.5.4"
 ---
 
 # InsideFi
@@ -77,9 +77,9 @@ This version reads and analyses (domains and the audit log too), works with lead
 
 **Building.** `create_project`: a new project. `list_templates`: the page starters, prebuilt sections and blocks, or the quiz starters. `list_images`: the pictures a page may use; `add_image_from_link` adds one. `create_page`: a draft page from a page spec, or a copy. `update_page_content`: the draft changed by ref. `update_page_settings`: SEO and tracking, or a draft's name and address. `preview_page`: pictures of the draft, its sections and its link in the app. `restore_page_version`: an earlier version back into the draft. `check_page`, then `publish_page`, `set_page_status` (unpublish, archive, delete and back, move, purge) or `change_page_address`. `create_quiz`, `update_quiz`, `check_quiz`, then `publish_quiz` or `set_quiz_status` (roll back, delete, archive and back).
 
-**Campaigns and split tests.** `list_campaigns`: a project's campaigns with their pages and link. `get_campaign`: one campaign with its keys to match on, or its spend by day, buyers' results or activity. `list_split_tests`: a project's tests, or what pages can measure. `get_split_test`: one test's numbers so far, the check of a move or a decision (`start_checks` with `for`), why it gets no traffic, or its past runs.
+**Campaigns and split tests.** `list_campaigns`: a project's campaigns with their pages and link. `get_campaign`: one campaign with its keys to match on, or its spend by day, buyers, their results or activity. `list_split_tests`: a project's tests, or what pages can measure. `get_split_test`: one test's numbers so far, the check of a move or a decision (`start_checks` with `for`), why it gets no traffic, or its past runs.
 
-**Running campaigns.** `check_campaign`: the check of a launch, pause, resume, archive, restore or live change. `create_campaign`: a draft, or a copy. `update_campaign`: name, tags, notes, goal, target and budget, a draft's pages, and alert rules. `set_campaign_spend`: spend by day, the cost model, and which ad-account unit's spend counts. `launch_campaign`, `set_campaign_status` (or delete) and `change_live_campaign` (a page swap, a start or end time, the fallback): each after `check_campaign`. `set_campaign_destinations`: which ad networks get the campaign's leads, checked with `dryRun`.
+**Running campaigns.** `check_campaign`: the check of each live change. `create_campaign`: a draft, or a copy. `update_campaign`: name, tags, notes, goal, target and budget, a draft's pages, and alert rules. `set_campaign_spend`: spend by day, the cost model, and which ad-account unit's spend counts. `launch_campaign`, `set_campaign_status` (or delete), `change_live_campaign` (a page swap, a start or end time, the fallback) and `change_campaign_buyers` (a buyer, its call ids or delivery answers, a result's lead): each after `check_campaign`. `set_campaign_destinations`: which ad networks get the campaign's leads, checked with `dryRun`.
 
 **Running split tests.** `create_split_test` and `update_split_test`: each checked with `dryRun` first, which names the page copies it publishes or removes. `set_split_test_status` (each move, or delete) and `declare_split_test_winner`: each after `get_split_test` with `start_checks` for the same move.
 
