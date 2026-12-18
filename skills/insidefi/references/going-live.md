@@ -26,6 +26,7 @@ A check token is not a permission: the level of this connection still decides. A
 | `set_project_tracking`                   | the same call with `dryRun: true`                                                                |
 | `delete_report`                          | `check_report` with `for` `report_delete`, `view_delete` or `segment_delete`, and the same id    |
 | `schedule_report`                        | `check_report` with `for` the same action and the same fields                                    |
+| `change_integration`                     | `check_integration` with the same action and the same fields                                     |
 
 ## After the change
 
@@ -130,6 +131,14 @@ These deletes cannot be undone, whatever visitors see: `set_campaign_status` wit
 
 - **Members only.** Every recipient is a member of this workspace, by email. Ask the person for the addresses. Anyone else, a Slack or Teams delivery, and a schedule that has one stay with the person in the app: InsideFi refuses them with `needs.input`.
 - **Show who gets it, and when,** from the check's `changes`, before the person says yes.
+
+## Connected integrations
+
+`change_integration` changes an integration a person already connected, which changes where the workspace's leads and conversions go: `switch` turns it on or off (off keeps its keys), `events` sets the whole list of our lead events it sends and which provider event each becomes, `project` turns it on or off for one project, and `disconnect` deletes it and its keys for good. Each always needs `check_integration`, and the workspace's admins are told.
+
+- **Who may.** As for domains: an admin's connection, in a workspace whose AI limit is at "Everything a member's role allows".
+- **Show what stops.** The check names each live campaign whose conversions would stop going to that provider. Read them out before the person says yes.
+- **With the person, in the app:** connecting one (its keys or sign-in), choosing a network's ad accounts, test sends, and chat destinations.
 
 ## Lead data that leaves, and what cannot be undone
 

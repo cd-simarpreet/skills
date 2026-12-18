@@ -2,6 +2,16 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.6
+
+An AI tool can now change a connected integration, each change after its check.
+
+- `change_integration` switches an integration on or off, sets its lead events, switches it for one project, or disconnects it. `check_integration` checks each, and names the campaigns whose conversions would stop.
+- Each always needs its check, and the workspace's admins are told. It takes the new Integrations tick: an admin's connection, in a workspace at the AI limit's top level.
+- Connecting one, choosing ad accounts, test sends and chat destinations stay in the app.
+- `create_webhook` and `update_webhook` now name every variable a webhook body may use.
+- `going-live` has a section on connected integrations.
+
 ## 1.5.5
 
 An AI tool can now delete saved reports for good and email reports to members on a schedule, each after its check.
