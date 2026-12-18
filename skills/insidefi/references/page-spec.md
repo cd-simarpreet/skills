@@ -42,7 +42,7 @@ The 25 blocks: `section`, `container`, `row`, `column`, `grid`, `columns-stack`,
 
 - Words: `heading` takes `text` and `level` (h1, h2 or h3); `paragraph` takes `text`; `list` takes `items` (a list of words) and `ordered`.
 - Links: `button` takes `label`, `href`, `variant` (primary, ghost or link), `size`, `fullWidth` and `newTab`; `link` takes `text` and `href`. A link is http, https, mailto or tel, a path such as `/thank-you`, or a `#name` that points at a section's `anchor`.
-- Pictures: `image` takes `src`, `alt` and `href`. `src` must be one of the workspace's page images: take its `url` from `list_images`. Give every picture an `alt` text. A picture from anywhere else is refused; a person uploads a new one in the app.
+- Pictures: `image` takes `src`, `alt` and `href`. `src` must be one of the workspace's page images: take its `url` from `list_images`. When the person names a picture on the web, such as their logo, `add_image_from_link` adds it first and answers its `url`. Use only a picture the person may use. Give every picture an `alt` text. A picture from anywhere else is refused; a person uploads a new one in the app.
 - A quiz: the `quiz` block takes `quizId`, the quiz's public id (`publicId` from `get_quiz`, such as `qz_7fk3d2`). Publish the quiz before the page, or the page's check says so.
 - A video: `video` takes a YouTube, Vimeo or Loom `url`, a `title` and an `aspect`.
 - A form: `form` holds `form-field` blocks (`type`, `label`, `name`, `required`).

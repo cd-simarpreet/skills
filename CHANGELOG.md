@@ -2,6 +2,24 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.3
+
+An AI tool can now add a picture from a link.
+
+- `add_image_from_link` adds a page image from a public https link the person gives, such as the logo on their own website. InsideFi's server fetches it and checks it as an upload is: PNG, JPEG or WebP, never SVG, up to 5 MB. A link to a private network is refused. 30 an hour for a workspace.
+- `page-spec` and `building` say when to use it, and to use only a picture the person may use.
+- The "check first" rule in the skill is shorter, and names deleting for good.
+
+## 1.5.2
+
+An AI tool can now delete things for good and move a page to another project, each after its check.
+
+- `set_campaign_status` has a new action, `delete`. `check_campaign` checks it with `for` `delete`.
+- `set_split_test_status` has a new action, `delete`. A running test stops splitting at once. `get_split_test` with part `start_checks` checks it with `for` `delete`.
+- `set_page_status` has two new actions: `move`, with `toProjectId`, gives a page to another project, and `purge` deletes a deleted page for good. `check_page` checks both. A move is refused while a live campaign uses the page.
+- A delete for good always needs its check and the publish level, even when no visitor sees it, and the workspace's admins are told in their bell.
+- `going-live` has a new section, "Deleting for good", and `building` says what is special about a move and a purge.
+
 ## 1.5.1
 
 An AI tool can now add a domain and move it to another project, each checked first.

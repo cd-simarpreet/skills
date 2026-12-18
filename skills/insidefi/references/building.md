@@ -7,7 +7,7 @@ How to build pages and quizzes with the connector, and how to put them live. Eve
 1. Find or make the project: `list_projects`, or `create_project`.
 2. Make the quiz: `create_quiz` from a starter, then `update_quiz` (see `quiz-definition`).
 3. Publish the quiz: `check_quiz`, then `publish_quiz`. A page can only show a published quiz.
-4. Make the page: `list_templates` and `list_images` for the names and pictures you may use, then `create_page` from a page spec (see `page-spec`). Put the quiz on it with a `quiz` block.
+4. Make the page: `list_templates` and `list_images` for the names and pictures you may use (`add_image_from_link` adds a picture from a public https link), then `create_page` from a page spec (see `page-spec`). Put the quiz on it with a `quiz` block.
 5. Look at it: `preview_page` answers a desktop and a phone picture, its sections in order, and `appUrl`, the page in InsideFi's app (it asks for sign-in). Show the person both.
 6. Fix it by ref: `update_page_content` with changes read from `get_page`'s outline. SEO and tracking: `update_page_settings`.
 7. Publish the page: `check_page`, then `publish_page`.
@@ -16,18 +16,23 @@ How to build pages and quizzes with the connector, and how to put them live. Eve
 
 An action that changes what visitors see needs a check token from its check:
 
-| Action                                                                                | Its check                          |
-| ------------------------------------------------------------------------------------- | ---------------------------------- |
-| `publish_page`; `set_page_status` unpublish, archive or delete; `change_page_address` | `check_page` with `for` the action |
-| `publish_quiz`; `set_quiz_status` rollback, delete or undelete                        | `check_quiz` with `for` the action |
+| Action                                                                                             | Its check                          |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `publish_page`; `set_page_status` unpublish, archive, delete, move or purge; `change_page_address` | `check_page` with `for` the action |
+| `publish_quiz`; `set_quiz_status` rollback, delete or undelete                                     | `check_quiz` with `for` the action |
 
-1. Call the check with exactly the input the action will be sent: for `publish_page` the same `note` and `confirmNewRun`; for `change_page_address` the same `expectedRevision`, `name`, `type` and `path`; for a quiz rollback the same `versionLabel`. The token covers that input and nothing else.
+1. Call the check with exactly the input the action will be sent: for `publish_page` the same `note` and `confirmNewRun`; for `change_page_address` the same `expectedRevision`, `name`, `type` and `path`; for a move the same `toProjectId`; for a quiz rollback the same `versionLabel`. The token covers that input and nothing else.
 2. Show the person what the check says: `changes` (what visitors will see), `checks` (warnings and fails), `alsoAffects` (the campaigns whose link opens the page, the tests on it, the live pages that hold the quiz), and whether `canProceed`.
 3. Act only with their yes, and send the `checkToken`. It lasts 15 minutes.
 
 If anything the check covered changed in between, the action is refused with `stale`, and `needs.checkWith` names the check to run again. Run it, show the person the new answer, and ask again.
 
-A check that answers `live: false` hands out no token: the action reaches no visitor (deleting a draft page, for one). Send the action with no token. Do not decide this yourself: InsideFi decides for each call, and tells you when a check is needed.
+A check that answers `live: false` hands out no token: the action reaches no visitor (deleting or moving a draft page, for one). Send the action with no token. Do not decide this yourself: InsideFi decides for each call, and tells you when a check is needed.
+
+Two page actions need a word of their own:
+
+- **A move to another project.** A published page then answers at that project's address. It is refused while an active or paused campaign uses the page: a campaign's pages stay in its project.
+- **A purge** deletes a deleted page for good, now instead of after 30 days. It cannot be undone: say so, and wait for a clear yes. It always needs its check.
 
 ## 3. Levels
 
