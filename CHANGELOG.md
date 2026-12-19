@@ -2,6 +2,22 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.10
+
+One yes now runs one change, and four things the skill said are put right.
+
+- A check token works once. A second call with the same token is refused with `stale` and `needs.reason: used`: read the item first, since the change may already be done.
+- `auto_merge_duplicates` lists each group that would merge in its dry run, with its leads and its winner, up to 50 a run. The merge takes exactly those groups, and is refused if one changed or another joined them since.
+- `rotate_webhook_secret`: the old secret keeps working for 24 hours beside the new one. The skill used to say it stops at once. A second rotation inside that time ends the first secret at once.
+- `change_workspace_settings` takes the workspace's `version` from `check_workspace_settings`, so a connection with only the Workspace settings tick can finish the change.
+- A tool refuses a field it does not take, by name, with `bad_input`. A misspelt field used to be dropped without a word.
+
+## 1.5.9
+
+A workspace now starts at the AI limit's top level, so an admin's AI tool can change domains without an admin switching it on first.
+
+- `going-live` says the top level is where a workspace starts and that an admin can lower it. When the domain tools are not listed, the person is not an admin, or an admin lowered the limit.
+
 ## 1.5.8
 
 An AI tool can now change what a domain's root answers, after its check.
