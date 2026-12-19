@@ -4,7 +4,7 @@ description: Analyses an InsideFi workspace through the InsideFi connector (visi
 license: MIT
 compatibility: Needs the InsideFi connector (an MCP server, connected with one click or with an InsideFi API token) and an InsideFi account.
 metadata:
-  version: "1.5.7"
+  version: "1.5.8"
 ---
 
 # InsideFi
@@ -85,7 +85,7 @@ This version reads and analyses (domains and the audit log too), works with lead
 
 **Projects.** `set_project_tracking`: pixel ids, call tracking, compliance and conversion switches, checked with `dryRun`; send only the fields to change. `update_project` and `archive_project`. Webhooks: `create_webhook`, `update_webhook`, `delete_webhook`, `rotate_webhook_secret`, `test_webhook`, `redeliver_webhook`.
 
-**Domains.** `list_domains`: the domains with their DNS and certificate state, and `delivery`: live, waiting for InsideFi (`us`) or for the customer (`you`); one in full by `domainId`. `check_domain`: looks a root up; with `projectId` it is the check for `add_domain`. `list_dns_records`: a handed-over domain's records, or their history; if `next` is set, read again. `change_dns_records`, and `change_domain` (archive, restore, delete, move, main address): each after its `dryRun` (see going-live).
+**Domains.** `list_domains`: domains with their DNS and certificate state, and `delivery`: live, waiting for InsideFi (`us`) or the customer (`you`); one in full by `domainId`. `check_domain`: looks a root up; with `projectId` it is `add_domain`'s check. `list_dns_records`: a handed-over domain's records, or their history; if `next` is set, read again. `change_dns_records`, and `change_domain` (archive, restore, delete, move, main address, root mode): each after its `dryRun` (see going-live).
 
 **Audit log.** `get_audit_log`: what changed, when, and by which person or token; `actorType` `TOKEN` lists what AI tools and scripts did. Only a connection made by an admin with the audit log ticked has it.
 

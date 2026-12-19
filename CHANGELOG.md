@@ -2,6 +2,15 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.8
+
+An AI tool can now change what a domain's root answers, after its check.
+
+- `change_domain` has a new action, `apex`, with `apexMode`: `redirect` sends the bare domain's visitors to the serving host, and `keep` leaves the root to its own records.
+- Its check shows the root's own address records a redirect writes over, and says that changing back does not bring them back. It also says when the redirect would stop the domain's email, when a `keep` leaves the root with no address, and when the review of the domain's old records is still to come.
+- A root that serves the pages itself still cannot change. The workspace's admins are told of each change of the mode.
+- `going-live` has a section on the root's mode.
+
 ## 1.5.7
 
 An AI tool can now rename the workspace or change its timezone, each after its check.

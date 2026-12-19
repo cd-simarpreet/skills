@@ -108,16 +108,32 @@ Spend InsideFi pulls itself (Meta, Google) cannot be saved by hand: the save is 
 
 ## A domain itself
 
-`change_domain` archives, restores, deletes or moves a domain, or makes it its project's main address. Each changes where a project's pages answer, so treat it as going live.
+`change_domain` archives, restores, deletes or moves a domain, makes it its project's main address, or changes what its root answers. Each changes where a project's pages or the domain itself answer, so treat it as going live.
 
 - **Check first.** Call it with `dryRun` true and the `action`. The answer shows `changes`, `alsoAffects` and `cannotUndo`, and a `checkToken`.
   - For an archive, a delete or a move, `alsoAffects` is what stops answering at that domain: its pages, quizzes, live campaigns, and how many visits it had in 30 days. Say each number to the person.
   - For `primary`, `alsoAffects.demotes` is the host that stops being the main address.
-- **Then act.** Call it again with the same `action` (and `host` or `projectId`) and the `checkToken`. If the domain is no longer as the check showed it, it is refused with `stale` and nothing changes: check again.
+  - For `apex`, see "The root's mode" below.
+- **Then act.** Call it again with the same `action` (and `host`, `projectId` or `apexMode`) and the `checkToken`. If the domain is no longer as the check showed it, it is refused with `stale` and nothing changes: check again.
 - **`archive`** can be undone with `restore`, which brings the domain back as pending until its DNS is proven again; it does not make it the main address again.
 - **`delete` cannot be undone.** It takes `host`, the domain's host typed exactly, and removes the domain, its certificate and its DNS zone here. Ask the person to say the host themselves before you send it.
 - **Who may.** As for DNS records: an admin's connection, in a workspace whose AI limit is at "Everything a member's role allows".
 - **`move`** takes `projectId` and gives the domain to that project. The pages of the project it leaves stop answering on it, and it is no longer a main address. Moving it back undoes that, but does not make it the main address again.
+
+### The root's mode
+
+`change_domain` with `action` `apex` and `apexMode` sets what the root itself answers: the bare domain, such as `example.com`, beside the serving host, such as `go.example.com`. `redirect` sends the root's visitors to the serving host. `keep` leaves the root to its own records. A root that serves the pages itself (`serve`) was set at the add and cannot change.
+
+The check's `alsoAffects` says what the change does. Show the person every part:
+
+- **`servingHost`**: where a redirecting root sends its visitors.
+- **`replaces`**: the root's own address records a redirect writes over. If the person has a website at the bare domain, this is that website: say plainly that it stops loading there. The `cannotUndo` line says the rest: changing back to `keep` does not bring those records back. Read the records out to the person, so they can be added again with `change_dns_records` if they ever want them back.
+- **`mailPointsAtRoot`**: true when the redirect also stops the domain's email: a mail record (MX) names the bare domain itself as its mail server, and the redirect writes over that server's address. Say plainly that email to this domain stops arriving, and ask again before you go on. It is false for the usual set-up, where email goes to a mail provider.
+- **A `www` that points at the root follows it.** With a redirect, `www.example.com` then lands on the serving host too.
+- **`leavesRootUnanswered`**: true when a `keep` leaves the root with no address of its own. Say that the bare domain will not load until an address record is added for it, and offer to add one with `change_dns_records`.
+- **`oldRecordsReviewOpen`**: true while the copy of the domain's old records is still to be reviewed in the app. Nothing of the person's is in InsideFi's DNS yet, so `replaces` is empty. Say that the review in the app will ask them about the root's old address, and that only they can do that review.
+
+InsideFi's jobs apply the change after the yes, with no further call. Read the domain with `list_domains` and its `domainId`: its `apex.status` is `pending` until the change is applied, then `active`, or `failed` if it could not be. The workspace's admins are told of each change of the mode.
 
 ## Deleting for good
 
