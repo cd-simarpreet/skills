@@ -2,6 +2,16 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.11
+
+An AI tool can now email a report's file to its person, and exports have their own tick.
+
+- `export_report`: a CSV of a saved report or of a query, emailed to the person who made the connection, after its dry run and the person's yes.
+- Exports need the new Exports tick. The file, its link and its job never reach the AI, and no other address can be named.
+- `export_leads` follows the same rules, and also needs a connection that may read leads.
+- A webhook that listens for `export.done` is a person's: a tool cannot set that event, or change an endpoint that has it.
+- `going-live` has a section on exports.
+
 ## 1.5.10
 
 One yes now runs one change, and four things the skill said are put right.
