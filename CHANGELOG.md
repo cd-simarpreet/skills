@@ -2,6 +2,12 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.12
+
+Signing in asks one thing less.
+
+- The sign-in screen no longer offers Full access or Read only. Approving gives the AI tool everything the person's role and the workspace's AI limit allow; the README says so.
+
 ## 1.5.11
 
 An AI tool can now email a report's file to its person, and exports have their own tick.
