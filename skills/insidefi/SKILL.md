@@ -4,7 +4,7 @@ description: Analyses an InsideFi workspace through the InsideFi connector (visi
 license: MIT
 compatibility: Needs the InsideFi connector (an MCP server, connected with one click or with an InsideFi API token) and an InsideFi account.
 metadata:
-  version: "1.5.12"
+  version: "1.5.13"
 ---
 
 # InsideFi

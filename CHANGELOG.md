@@ -2,6 +2,15 @@
 
 One entry for each release. The newest is first.
 
+## 1.5.13
+
+A page that cannot be drawn now says whether waiting will help.
+
+- "page drawing is busy" means many pages are being drawn at once: try again in a minute.
+- "page drawing is unavailable" means page drawing is not working on InsideFi's side: try once more after a minute, then stop and tell the person. It used to say "try again shortly" for both, even when no retry could work.
+- `preview_page`'s note on missing pictures says the same: one more try, not many.
+- `building` section 7 covers both cases.
+
 ## 1.5.12
 
 Signing in asks one thing less.

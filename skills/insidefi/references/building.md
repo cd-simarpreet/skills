@@ -58,6 +58,11 @@ When `delivery` is null, `deliveryNote` says InsideFi did not report it: read th
 
 Some inputs are a person's, in the app, and are refused with `refused`: a page's head or body code, a quiz's stylesheet or call-tracking script, a copy into another project or workspace, and replacing a quiz from a file. No tool makes a public preview link: give the person `appUrl`, which asks for sign-in, and let them share the page from the app.
 
-## 7. When page drawing is busy
+## 7. When page drawing is busy or down
 
-InsideFi draws pages on its own servers. While that is down or busy (during a deploy, for a minute or two), `create_page`, `update_page_content` and `publish_page` are refused with `master_unavailable` and change nothing; try again shortly. `preview_page` still answers the sections and `appUrl`, with no pictures, and says so.
+InsideFi draws pages on its own servers. When it cannot draw, `create_page`, `update_page_content` and `publish_page` are refused with `master_unavailable` and change nothing. The message says which case it is:
+
+- **"page drawing is busy"**: many pages are being drawn at once. Try again in a minute.
+- **"page drawing is unavailable"**: page drawing is not working on InsideFi's side. Try once more after a minute, in case a deploy was restarting it. If it is refused again, stop: more tries will not help. Tell the person that page drawing is down and InsideFi has to fix it. Drafts already saved are safe.
+
+`preview_page` still answers the sections and `appUrl`, with no pictures, and says so. Call it once more after a minute; if there are still no pictures, page drawing is down.
